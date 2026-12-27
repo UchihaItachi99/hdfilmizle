@@ -4,9 +4,6 @@ on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./FullHDFilmAndroidApp
     steps:
       - uses: actions/checkout@v4
       - name: Java 17 Kur
@@ -14,12 +11,16 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - name: Gradle İzinlerini Ver
-        run: chmod +x gradlew
+      - name: Gradle Kur ve APK Derle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
       - name: Debug APK Derle
-        run: ./gradlew assembleDebug
+        run: |
+          cd FullHDFilmAndroidApp
+          gradle assembleDebug
       - name: APK Dosyasını Paketle
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: FullHDFilmAndroidApp/app/build/outputs/apk/debug/app-debug.apk
+          path: '**/build/outputs/apk/debug/*.apk'
