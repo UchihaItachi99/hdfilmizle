@@ -61,6 +61,7 @@ dependencies {
     implementation("androidx.compose.material3:material3:1.2.0")
     implementation("androidx.tv:tv-foundation:1.0.0-alpha10")
     implementation("androidx.tv:tv-material:1.0.0-alpha10")
+    implementation("com.google.android.material:material:1.11.0")
     
     // Networking & Parsing (Jsoup, OkHttp)
     implementation("org.jsoup:jsoup:1.17.2")
