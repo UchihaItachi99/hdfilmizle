@@ -192,7 +192,7 @@ fun DetailScreen(url: String, repository: FullHDFilmRepository, onPlay: (String)
                 contentScale = ContentScale.Crop
             )
             Column(
-                modifier = Modifier.fillMaxWeight().fillMaxHeight(),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 Text(d.title, color = Color.White, style = MaterialTheme.typography.headlineMedium)
